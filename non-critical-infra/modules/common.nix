@@ -75,7 +75,7 @@ in
         "https://nix-community.cachix.org"
         "https://cache.flox.dev"
         "https://cache.nixos-cuda.org"
-        "https://cache.ztier.in"
+        # "https://cache.ztier.in"
       ]
       ++ lib.mapAttrsToList (_: c: c.url) peerCaches;
       trusted-public-keys = [
@@ -83,7 +83,7 @@ in
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-        "cache.ztier.link-1:3P5j2ZB9dNgFFFVkCQWT3mh0E+S3rIWtZvoql64UaXM="
+        # "cache.ztier.link-1:3P5j2ZB9dNgFFFVkCQWT3mh0E+S3rIWtZvoql64UaXM="
       ]
       ++ lib.mapAttrsToList (_: c: c.publicKey) peerCaches;
     };
