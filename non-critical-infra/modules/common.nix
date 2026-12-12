@@ -57,6 +57,19 @@ in
     ]
   );
 
+  nixpkgs.overlays = [
+    (_final: prev: prev.lib.optionalAttrs prev.stdenv.hostPlatform.isRiscV64 {
+      bcachefs-tools = prev.bcachefs-tools.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          (prev.fetchpatch {
+            url = "https://github.com/koverstreet/bcachefs-tools/commit/d19234c43081b1a2fa6d3a730d378645dff65b8d.diff";
+            hash = "sha256-n/ywzcV0JQiYiGvyynMXVn5p/u34yoHPY4iS5M0g35M=";
+          })
+        ];
+      });
+    })
+  ];
+
   nix = {
     settings = {
       trusted-users = [
