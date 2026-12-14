@@ -915,17 +915,17 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795702956,
-        "narHash": "sha256-nTiCww4zQ8CAQB6tSJKfuhfbV79+KFMzAhiiiilhC3I=",
+        "lastModified": 1797235005,
+        "narHash": "sha256-blraxibPjCyXtcvt/pHEMAK7bJm7xFa2Fa/lO1IICPo=",
         "owner": "liberodark",
         "repo": "nixos-hardware",
-        "rev": "87153038af50f8643a01a28e6359bcbaa37a336d",
+        "rev": "37aa17bf7e0fcf0d4e228135d954d0d4ba674afc",
         "type": "github"
       },
       "original": {
         "owner": "liberodark",
         "repo": "nixos-hardware",
-        "rev": "87153038af50f8643a01a28e6359bcbaa37a336d",
+        "rev": "37aa17bf7e0fcf0d4e228135d954d0d4ba674afc",
         "type": "github"
       }
     },
