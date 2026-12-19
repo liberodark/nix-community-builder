@@ -170,6 +170,11 @@ in
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isRiscV64 [
         "jamie"
+      ]
+      ++ lib.optionals (config.networking.hostName == "build01") [
+        "imincik"
+        "phanirithvij"
+        "ju1m"
       ];
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
