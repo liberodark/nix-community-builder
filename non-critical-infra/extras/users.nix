@@ -7,7 +7,15 @@
 
 let
   isRiscv64 = pkgs.stdenv.hostPlatform.isRiscV64;
+  isBuild01 = config.networking.hostName == "build01";
   sshJamie = "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGAcZNQTgVUK/JRWww3WS+utcsuwHpTcOVSBvqWC/rQZAAAABHNzaDo= jamie.magee@gmail.com";
+  sshImincik = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCes7p4B65EyGXS3i5RqtD2gw2P1GPkSNnYDnAND2CcweGzZUh+464MG/ZUtveJjH+rGf/uiQ2WHe0mCmZhTUtzlEhDqFcn3xnInGAbDMGIc46xMrf6sNXzEqeTWn2HfS6vUZwHQgwMNghhnm24fSXhDNmT4i/UzAJl3BGGoYrVy1uEySBg+JzxS/IIdk52ukwczPX0cj7oRZFAEZ09labK/TdGNod6appmXVAXXCMVTnnxTkrAbFE8BERoAb8e9w5Jt1J2ilOmP5jHQTzwqh0O0Utt9uXYLodRz59X8hNoIBAwoVUe3+/cGDgU40nTXnNeSes/DY0/ciBx0eOtOQK05PEgL4kp+0mhMQjDlle0mNqr3QiNgPxXMT7Vv5m+QF+LpHDJTlbAbhXpdNzDfjuwNJFjtCxeaJd+gwzuDW0WttrqqtcZOIjH2tKkCf0E3/bDGntRz2VI7j574wBDq11BvjPwmwtz1ke8iiwL0Dd8cCNEKfrRfGNIq2umnHyI+z5Q6+1Ta1e2nCic3s91/8AzBxOecKAPcjm+N3A5ulNXjiVg/o7Xf0bW5ay1tWgRm5T6v7DWLw0v7yFqWH4ZiBi1l4zVmLKAdhc3eE8n/V9FWbxEKEy1ggnpUWWFKRNi4/KM1Yrir4X7x4SfUDrv/eDRpz+1emJHCoG5GjEHACo5Rw==";
+  sshPhanirithvij = [
+    "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBDj6+l5q5l9ZM8RKSCuXZAzLCjYb0aWNogbX55XZhQyAHw8ikaiwH+RyImX6tab032w09httHChZoYTzN5N0u+kAAAAEc3NoOg=="
+    "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBB1KDpG9qf4uK8/hXiuetxYYmvkUYRtZ8tAvA4LafNgZEQaP5ZumDFBn6mHTarGhyoAYpgysOp9lIg5OjmwX4rYAAAAEc3NoOg=="
+  ];
+  sshJulm = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAC1q2wHyOKumrw8O5pEFavZXeXf3P5332jGGB3EuXAb";
+  # eljamm = "";
 in
 {
   users = {
@@ -20,6 +28,11 @@ in
     }
     // lib.optionalAttrs isRiscv64 {
       jamie = { };
+    }
+    // lib.optionalAttrs isBuild01 {
+      imincik = { };
+      phanirithvij = { };
+      julm = { };
     };
 
     users =
@@ -75,6 +88,32 @@ in
           hashedPassword = "$y$j9T$QF7FIOV/CjU68G02pZvH0.$lk67kBcsLULlZ14bkiU2Cyz9tK2cxEal5eaW7kFa4U2";
           openssh.authorizedKeys.keys = [
             sshJamie
+          ];
+        };
+      }
+      // lib.optionalAttrs isBuild01 {
+        imincik = {
+          isNormalUser = true;
+          group = "imincik";
+          shell = config.programs.fish.package;
+          openssh.authorizedKeys.keys = [
+            sshImincik
+          ];
+        };
+
+        phanirithvij = {
+          isNormalUser = true;
+          group = "phanirithvij";
+          shell = config.programs.fish.package;
+          openssh.authorizedKeys.keys = sshPhanirithvij;
+        };
+
+        julm = {
+          isNormalUser = true;
+          group = "julm";
+          shell = config.programs.fish.package;
+          openssh.authorizedKeys.keys = [
+            sshJulm
           ];
         };
       };

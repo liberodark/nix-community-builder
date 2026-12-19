@@ -50,6 +50,7 @@
         "nix" = {
           type = "zfs_fs";
           mountpoint = "/nix";
+          options.atime = "off";
         };
         "reserved" = {
           type = "zfs_fs";

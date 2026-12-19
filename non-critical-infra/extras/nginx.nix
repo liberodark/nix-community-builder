@@ -6,6 +6,7 @@
 }:
 let
   enabledHosts = [
+    "build01"
     "build02"
     "build04"
     "build05"
