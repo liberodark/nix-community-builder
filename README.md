@@ -4,7 +4,7 @@
 - **build01.ynh.ovh**
   - Architecture: x86_64-linux
   - Platform: Linux
-  - Availability: disabled
+  - Availability: now
 
 - **build02.ynh.ovh**
   - Architecture: x86_64-linux
