@@ -15,7 +15,7 @@ let
     "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBB1KDpG9qf4uK8/hXiuetxYYmvkUYRtZ8tAvA4LafNgZEQaP5ZumDFBn6mHTarGhyoAYpgysOp9lIg5OjmwX4rYAAAAEc3NoOg=="
   ];
   sshJulm = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAC1q2wHyOKumrw8O5pEFavZXeXf3P5332jGGB3EuXAb";
-  # eljamm = "";
+  sshEljamm = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID8UxRGGl5Yty1zj41vNr1o8SDLUGrXHoRqx6RxuUnU9";
 in
 {
   users = {
@@ -33,6 +33,7 @@ in
       imincik = { };
       phanirithvij = { };
       julm = { };
+      eljamm = { };
     };
 
     users =
@@ -114,6 +115,15 @@ in
           shell = config.programs.fish.package;
           openssh.authorizedKeys.keys = [
             sshJulm
+          ];
+        };
+
+        eljamm = {
+          isNormalUser = true;
+          group = "eljamm";
+          shell = config.programs.fish.package;
+          openssh.authorizedKeys.keys = [
+            sshEljamm
           ];
         };
       };

@@ -183,6 +183,7 @@ in
         "imincik"
         "phanirithvij"
         "julm"
+        "eljamm"
       ];
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
