@@ -37,16 +37,12 @@
     matchConfig.MACAddress = "90:5a:08:31:c3:d6";
     address = [
       "91.224.148.22/32"
-      "2a03:7220:8080:3900::1/56"
+      # TODO: IPv6 /56 dedicated to build01
     ];
     routes = [
       {
         Gateway = "91.224.148.0";
         GatewayOnLink = true;
-      }
-      {
-        Gateway = "2a03:7220:8080::1";
-        GatewayOnLink = false;
       }
     ];
     linkConfig.RequiredForOnline = "routable";
