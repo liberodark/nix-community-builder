@@ -7,6 +7,14 @@
 }:
 let
   internalCaches = {
+    build01 = {
+      url = "https://build01.ynh.ovh";
+      publicKey = "build01.ynh.ovh:6QJ/hPdgtad/rm9beh2nx88gIC3U7s9cADT3VsHyMSY=";
+      systems = [
+        "x86_64-linux"
+        "riscv64-linux"
+      ];
+    };
     build02 = {
       url = "https://build02.ynh.ovh";
       publicKey = "build02.ynh.ovh:0QeuH4uAfqbtMVDBDFlThOedamf3HBagsLp2G/WzsBg=";
