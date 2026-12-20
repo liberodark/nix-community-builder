@@ -182,7 +182,7 @@ in
       ++ lib.optionals (config.networking.hostName == "build01") [
         "imincik"
         "phanirithvij"
-        "ju1m"
+        "julm"
       ];
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
