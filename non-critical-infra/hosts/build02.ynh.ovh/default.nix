@@ -32,6 +32,12 @@
 
   disko.devices = import ./disko.nix;
 
+  # Allow the local Hermes Webapp tunnel without enabling remote forwarding.
+  services.openssh.settings = {
+    AllowTcpForwarding = lib.mkForce "local";
+    PermitOpen = lib.mkForce "127.0.0.1:9120";
+  };
+
   systemd.network.networks."10-uplink" = {
     enable = true;
     matchConfig.MACAddress = "10:ff:e0:b9:59:d9";
