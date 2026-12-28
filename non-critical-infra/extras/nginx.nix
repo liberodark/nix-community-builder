@@ -12,6 +12,7 @@ let
     "build05"
     "build06"
     "build07"
+    "build08"
   ];
   shouldEnable = lib.elem config.networking.hostName enabledHosts;
 in

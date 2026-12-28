@@ -43,3 +43,9 @@
   - Platform: Linux
   - Processor: K3
   - Availability: now
+
+- **build08.ynh.ovh**
+  - Architecture: riscv64-linux
+  - Platform: Linux
+  - Processor: DP1000
+  - Availability: now
