@@ -3,7 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
-    nixos-hardware.url = "github:liberodark/nixos-hardware/37aa17bf7e0fcf0d4e228135d954d0d4ba674afc";
+    nixos-hardware.url = "github:liberodark/nixos-hardware/3790112d84ebfa082e2731030ffeebd64390ea2d";
     # Why?
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";

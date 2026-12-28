@@ -21,7 +21,7 @@
     configurationLimit = 3;
   };
 
-  deployment.targetHost = "91.224.148.30";
+  deployment.targetHost = "91.224.148.28";
 
   networking = {
     useNetworkd = true;
@@ -35,7 +35,7 @@
     enable = true;
     matchConfig.MACAddress = "1a:de:30:6a:5e:01";
     address = [
-      "91.224.148.30/32"
+      "91.224.148.28/32"
     ];
     routes = [
       {

@@ -21,6 +21,7 @@
         "build05.ynh.ovh"
         "build06.ynh.ovh"
         "build07.ynh.ovh"
+        "build08.ynh.ovh"
       ];
       darwinHosts = lib.filterAttrs (name: _: lib.elem name darwinHostNames) allHosts;
       nixosHosts = lib.filterAttrs (name: _: !(lib.elem name darwinHostNames)) allHosts;
